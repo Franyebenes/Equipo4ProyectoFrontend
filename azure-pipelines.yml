@@ -73,7 +73,19 @@ stages:
           # El servidor, la clave del proyecto, el token y las rutas estan en sonar-project.properties
           - script: sonar-scanner
             displayName: 'sonar-scanner'
-            # Para que la etapa falle si no se supera el Quality Gate, anadir: -Dsonar.qualitygate.wait=true
+            # Para que la etapa falle si no se supera el Quality Gate, anadir
+            -Dsonar.qualitygate.wait=true
 
           - script: echo "Analisis de SonarQube terminado"
             displayName: 'Fin del analisis'
+
+  - stage: Despliegue
+    displayName: 'Desplegar en Render'
+    dependsOn: Sonar
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/release'))
+    jobs:
+      - job: Render
+        steps:
+          - checkout: none
+          - script: curl --fail --silent --show-error -X POST "$(RENDER_DEPLOY_HOOK)"
+            displayName: 'Lanzar despliegue en Render'
