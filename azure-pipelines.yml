@@ -12,9 +12,9 @@
 trigger:
   branches:
     include:
+      - main
       - release
       - release/*
-
 pr:
   branches:
     include:
@@ -81,7 +81,7 @@ stages:
   - stage: Despliegue
     displayName: 'Desplegar en Render'
     dependsOn: Sonar
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/release'))
+    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/release'), eq(variables['Build.SourceBranch'], 'refs/heads/main')))
     jobs:
       - job: Render
         steps:
