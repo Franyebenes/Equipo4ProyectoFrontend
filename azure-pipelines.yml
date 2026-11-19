@@ -4,7 +4,7 @@
 #   - PR hacia main (obligatoria: la rama main debe exigir que este pipeline este en verde)
 #   - push a release
 #
-# Etapas: Compilar -> SonarQube.
+# Etapas: Compilar -> SonarQube -> Despliegue.
 #
 # Todo corre en el agente propio (agente-equipo4, Windows), que necesita estar en marcha, con Node y la VPN de la universidad
 # para Sonar. El token de Sonar esta en sonar-project.properties.
@@ -71,10 +71,9 @@ stages:
             displayName: 'Inicio del analisis'
 
           # El servidor, la clave del proyecto, el token y las rutas estan en sonar-project.properties
+          # Para que la etapa falle si no se supera el Quality Gate, anadir -Dsonar.qualitygate.wait=true
           - script: sonar-scanner
             displayName: 'sonar-scanner'
-            # Para que la etapa falle si no se supera el Quality Gate, anadir
-            -Dsonar.qualitygate.wait=true
 
           - script: echo "Analisis de SonarQube terminado"
             displayName: 'Fin del analisis'
