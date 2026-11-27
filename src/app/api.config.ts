@@ -1,2 +1,4 @@
-// URL base del backend. CORS del backend solo admite el origen http://localhost:43127.
-export const API_URL = 'http://localhost:8080/api';
+import { URL_BACKEND } from './core/api';
+
+// Raíz de la API para los servicios que no usan el token API_URL.
+export const API_URL = `${URL_BACKEND}/api`;

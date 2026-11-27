@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { URL_BACKEND } from '../core/api';
 import { HomeInfo } from './home-info';
 
-const HOME_API_URL = 'http://localhost:8080/api/public/home';
+const HOME_API_URL = `${URL_BACKEND}/api/public/home`;
 
 @Injectable({ providedIn: 'root' })
 export class HomeApiService {

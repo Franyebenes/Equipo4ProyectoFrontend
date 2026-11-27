@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { URL_BACKEND } from '../core/api';
 
 export type Rol = 'CLIENTE' | 'PREMIUM' | 'VENDEDOR' | 'ADMIN';
 export type EstadoUsuario = 'ACTIVO' | 'DESACTIVADO' | 'BLOQUEADO' | 'ELIMINADO';
@@ -106,7 +107,7 @@ export function mensajeError(e: HttpErrorResponse): string {
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   private readonly http = inject(HttpClient);
-  private readonly api = 'http://localhost:8080/api/admin/usuarios';
+  private readonly api = `${URL_BACKEND}/api/admin/usuarios`;
 
   listar(pagina: number, tamano: number, rol: Rol | '', estado: EstadoUsuario | '',
          busqueda = ''): Observable<Pagina<Usuario>> {

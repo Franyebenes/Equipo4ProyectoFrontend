@@ -32,7 +32,8 @@ const METODOS_SIN_CSRF = ['GET', 'HEAD', 'OPTIONS'];
 //  - 401 en cualquier otra ruta: la sesión ha caducado (caducidad por inactividad o absoluta); se vuelve al login.
 export const apiInterceptor: HttpInterceptorFn = (peticion, siguiente) => {
   const api = inject(API_URL);
-  if (!peticion.url.startsWith(api)) {
+  // Con /api/ y no solo la base: en producción la base va vacía y cualquier URL empezaría por ella
+  if (!peticion.url.startsWith(`${api}/api/`)) {
     return siguiente(peticion);
   }
   const injector = inject(Injector);

@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, switchMap } from 'rxjs';
 import { errorCaracteresNoPermitidos } from '../core/caracteres-permitidos';
+import { URL_BACKEND } from '../core/api';
 
 export interface Categoria {
   id: string;
@@ -32,8 +33,8 @@ export function validarCategoria(datos: Omit<Categoria, 'id'>): string {
 @Injectable({ providedIn: 'root' })
 export class CategoriaService {
   private http = inject(HttpClient);
-  private api = 'http://localhost:8080/api/admin/categorias';
-  private apiCsrf = 'http://localhost:8080/api/auth/csrf';
+  private api = `${URL_BACKEND}/api/admin/categorias`;
+  private apiCsrf = `${URL_BACKEND}/api/auth/csrf`;
 
   listar(): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(this.api);
